@@ -1,0 +1,83 @@
+metadata:
+  dataflow_name: "B1"
+  month: "B2"
+  currency: "B3"
+
+table:
+  sheet: 0
+
+  data:
+    value_name: OBS_VALUE
+    status_name: OBS_STATUS
+    dash_markers: ["-", "–", "—"]      # extend this list if your sheets use other markers (e.g. "n.a.")
+
+  blocks:
+    # ---- Block 1: current and capital account ----
+    - column_axis:
+        start_col: "C"
+        end_col: "K"
+        levels:
+          - name: fiscal_year
+            row: 5
+          - name: flow_type
+            row: 6
+      row_axis:
+        start_row: 7
+        end_row: 66                     # this block ends right before the financial account header
+        levels:
+          # - name: sn
+          #   col: "A"
+          - name: bop_components
+            col: "B"
+
+    # ---- Block 2: Financial account ----
+    - column_axis:
+        start_col: "C"
+        end_col: "K"
+        levels:
+          - name: fiscal_year
+            row: 5
+          - name: flow_type
+            row: 67
+      row_axis:
+        start_row: 68
+        end_row: 113
+        # (auto_detect_col: "B" would also work here instead of an explicit end_row,
+        #  since column B/particulars is always populated, unlike column A/S.N.
+        #  which is blank on several real rows in this block)
+        levels:
+          # - name: sn
+          #   col: "A"
+          - name: bop_components
+            col: "B"
+
+mappings:
+  month:
+    baisakh: "01"
+    Baisakh: "01"
+    Jestha: "02"
+    Ashadh: "03"
+    Shrawan: "04"
+    Bhadra: "05"
+    Ashwin: "06"
+    Kartik: "07"
+    Mangsir: "08"
+    Poush: "09"
+    Magh: "10"
+    Falgun: "11"
+    Chaitra: "12"
+  flow_type:
+    Credit: "C"
+    Debit: "D"
+    Net: "NET"
+    "Net acquisition of financial assets": "NAFA"
+    "Net incurrence of liabilities": "NIL"
+  dataflow_name:
+    BPM6: "BOP_BPM6"
+    "Summary of Balance of Payments as per BPM6": "BOP_BPM6"
+
+combine_columns:
+  - into: period
+    from: [fiscal_year, month]
+    separator: "-"
+    drop_source: true

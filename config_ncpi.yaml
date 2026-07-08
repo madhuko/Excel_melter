@@ -1,0 +1,50 @@
+# Config for: National Consumer Price Index table (screenshot example)
+
+metadata:
+  dataflow_name: "B1"
+  series_variant: "B2"
+  Freq: "B3"
+  measurement_unit: "B4"
+  multiplier: "B5"
+  ref_area: "B6"
+
+table:
+  sheet: 0
+
+  column_axis:
+    start_col: "B"
+    end_col: "D"                # fixed set of CPI components -> stated explicitly
+    levels:
+      - name: cpi_component
+        row: 8
+
+  row_axis:
+    start_row: 9
+    end_row: null                # auto-detect: keeps working as new fiscal years are added every year
+    levels:
+      - name: fiscal_year
+        col: "A"
+
+  data:
+    value_name: index_value
+
+# Raw sheet text -> code, for uploading into a coded/SDMX-style database.
+# Any value that shows up in the sheet but has no entry here will raise an
+# error rather than silently loading uncoded text (see mappings_strict).
+mappings:
+  dataflow_name:
+    "National Consumer Price Index": NP_CPI
+  series_variant:
+    "Base Year : 2014/15 = 100": BY201415
+  cpi_component:
+    Overall: _T
+    Food and Beverages: FOOD
+    Non-food and Services: NFOOD
+  measurement_unit:
+    "Index": IX
+  ref_area:
+    "Nepal": NP
+  Freq:
+    Annual: A
+
+mappings_strict: true
